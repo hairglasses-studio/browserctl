@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"errors"
+	"os/exec"
 	"strings"
 	"testing"
 
@@ -89,7 +90,11 @@ func TestExecRunner_TrueCommand(t *testing.T) {
 	t.Parallel()
 
 	r := toolrun.ExecRunner{}
-	err := r.Run(context.Background(), toolrun.Command{Name: "/bin/true"})
+	path, err := exec.LookPath("true")
+	if err != nil {
+		t.Fatal(err)
+	}
+	err = r.Run(context.Background(), toolrun.Command{Name: path})
 	if err != nil {
 		t.Fatalf("ExecRunner.Run(/bin/true) = %v, want nil", err)
 	}
@@ -99,9 +104,14 @@ func TestExecRunner_FalseCommand(t *testing.T) {
 	t.Parallel()
 
 	r := toolrun.ExecRunner{}
-	err := r.Run(context.Background(), toolrun.Command{Name: "/bin/false"})
-	if err == nil {
-		t.Fatal("ExecRunner.Run(/bin/false) = nil, want non-nil error")
+	path, err := exec.LookPath("false")
+	if err != nil {
+		t.Fatal(err)
+	}
+	err = r.Run(context.Background(), toolrun.Command{Name: path})
+	var exitErr *exec.ExitError
+	if !errors.As(err, &exitErr) || exitErr.ExitCode() != 1 {
+		t.Fatalf("ExecRunner.Run(false) = %v, want exit status 1", err)
 	}
 }
 

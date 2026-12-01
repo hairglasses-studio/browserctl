@@ -15,6 +15,7 @@ import (
 	"net"
 	"net/http"
 	"net/http/httptest"
+	"os"
 	"strings"
 	"sync"
 	"testing"
@@ -369,14 +370,13 @@ func TestCDPConn_ConnectionClose(t *testing.T) {
 // ── Live smoke test (optional, only if Chrome is reachable) ───────────────────
 
 // TestCDPConn_LiveSmoke runs a live Eval+Screenshot against a page tab
-// if Chrome is available at http://127.0.0.1:9222. It is skipped automatically
-// if Chrome is not reachable.
-//
-// This test does NOT require any special env var — it uses the ambient
-// Chrome if available: a live smoke of Eval+Screenshot against an
-// about:blank tab, reported but never required for the suite to pass.
+// of a Chrome at http://127.0.0.1:9222. It runs only when
+// BROWSERCTL_LIVE_CDP=1, so the suite never drives a browser it did not start.
 func TestCDPConn_LiveSmoke(t *testing.T) {
 	const chromEndpoint = "http://127.0.0.1:9222"
+	if os.Getenv("BROWSERCTL_LIVE_CDP") != "1" {
+		t.Skip("set BROWSERCTL_LIVE_CDP=1 to run the live smoke against " + chromEndpoint)
+	}
 
 	probeCtx, probeCancel := context.WithTimeout(context.Background(), 2*time.Second)
 	defer probeCancel()

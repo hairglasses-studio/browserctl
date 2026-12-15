@@ -2,6 +2,8 @@
 
 [![ci](https://github.com/hairglasses-studio/browserctl/actions/workflows/ci.yml/badge.svg)](https://github.com/hairglasses-studio/browserctl/actions/workflows/ci.yml) [![Go Reference](https://pkg.go.dev/badge/github.com/hairglasses-studio/browserctl.svg)](https://pkg.go.dev/github.com/hairglasses-studio/browserctl) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
+> **[DEPRECATED / SUPERSEDED]:** `browserctl` is deprecated and superseded by `browser-gateway` (OSS: `oss-browser-devtools-mcp`). Retained for compatibility and reference only.
+
 A native CDP-endpoint browser-reliability facade for Go: CDP endpoint
 canonicalization, drift/wedge detection, and browser-session re-routing —
 the plumbing agent/computer-use tooling needs to talk to a real browser

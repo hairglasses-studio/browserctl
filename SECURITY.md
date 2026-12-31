@@ -2,10 +2,10 @@
 
 ## Supported versions
 
-browserctl has no tagged releases yet. Fixes land on `main`.
+Maintenance has ended. No version receives security updates. The source and history remain available for reference.
 
 ## Reporting a vulnerability
 
-Please report vulnerabilities privately through GitHub: open the **Security** tab of this repository and choose **Report a vulnerability**. Don't open a public issue.
+If GitHub offers **Report a vulnerability** on the **Security** tab, use it to report privately. Please keep vulnerability details out of public issues.
 
-Include what you found, how to reproduce it, and the commit you tested. You'll get an acknowledgement, and a fix or a decision, as soon as it has been looked at.
+Include the affected commit and steps to reproduce the issue. A response or fix cannot be guaranteed for this retired repository.
